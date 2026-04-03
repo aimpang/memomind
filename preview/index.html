@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MemoMind</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  --primary: #6C5CE7;
+  --primary-light: #A29BFE;
+  --primary-dark: #4834D4;
+  --primary-surface: rgba(108,92,231,0.06);
+  --primary-surface-hover: rgba(108,92,231,0.1);
+  --on-primary: #FFFFFF;
+
+  --surface-0: #FAFAFA;
+  --surface-1: #FFFFFF;
+  --surface-2: #F5F3FF;
+  --surface-3: #EDE9FE;
+  --on-surface: #1A1625;
+  --on-surface-secondary: #6B6580;
+  --on-surface-tertiary: #9C95AC;
+
+  --outline: #E2DFF0;
+  --outline-subtle: #F0EDF8;
+
+  --error: #EF4444;
+  --error-surface: #FEF2F2;
+  --success: #10B981;
+  --success-surface: #ECFDF5;
+  --success-text: #059669;
+  --warning: #F59E0B;
+  --warning-surface: #FFFBEB;
+
+  --pros-text: #047857;
+  --pros-bg: rgba(4,120,87,0.08);
+  --cons-text: #B91C1C;
+  --cons-bg: rgba(185,28,28,0.08);
+  --gold: #B45309;
+
+  --shadow-xs: 0 1px 2px rgba(26,22,37,0.04);
+  --shadow-sm: 0 1px 3px rgba(26,22,37,0.06), 0 1px 2px rgba(26,22,37,0.04);
+  --shadow-md: 0 4px 6px -1px rgba(26,22,37,0.06), 0 2px 4px -2px rgba(26,22,37,0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(26,22,37,0.08), 0 4px 6px -4px rgba(26,22,37,0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(26,22,37,0.1), 0 8px 10px -6px rgba(26,22,37,0.04);
+  --shadow-glow: 0 0 20px rgba(108,92,231,0.15);
+  --shadow-float: 0 20px 60px rgba(26,22,37,0.12);
+
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px;
+
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px; --r-2xl: 24px; --r-full: 100px;
+
+  --text-xs: 11px; --text-sm: 13px; --text-base: 15px; --text-lg: 17px;
+  --text-xl: 20px; --text-2xl: 24px; --text-3xl: 32px;
+  --weight-normal: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700;
+  --leading-tight: 1.25; --leading-normal: 1.5; --leading-relaxed: 1.65;
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --duration-slower: 600ms;
+}
+
+[data-theme="dark"] {
+  --primary: #A29BFE;
+  --primary-light: #C4B5FD;
+  --primary-dark: #7C3AED;
+  --primary-surface: rgba(162,155,254,0.08);
+  --primary-surface-hover: rgba(162,155,254,0.14);
+  --on-primary: #1A1625;
+
+  --surface-0: #0F0D15;
+  --surface-1: #1A1625;
+  --surface-2: #221E2E;
+  --surface-3: #2D2640;
+  --on-surface: #F0ECF8;
+  --on-surface-secondary: #A09AB0;
+  --on-surface-tertiary: #6B6580;
+
+  --outline: #2D2640;
+  --outline-subtle: #221E2E;
+
+  --error-surface: rgba(239,68,68,0.1);
+  --success-surface: rgba(16,185,129,0.1);
+  --success-text: #34D399;
+  --warning-surface: rgba(245,158,11,0.1);
+
+  --pros-text: #6EE7B7;
+  --pros-bg: rgba(110,231,183,0.1);
+  --cons-text: #FCA5A5;
+  --cons-bg: rgba(252,165,165,0.1);
+  --gold: #FCD34D;
+
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.25);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.3);
+  --shadow-xl: 0 20px 25px rgba(0,0,0,0.35);
+  --shadow-glow: 0 0 30px rgba(162,155,254,0.15);
+  --shadow-float: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: #18151F;
+  color: var(--on-surface);
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================================
+   FOCUS
+   ============================================================ */
+*:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+input:focus-visible, textarea:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-surface);
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+.text-center { text-align: center; }
+.mt-1 { margin-top: var(--sp-1); } .mt-2 { margin-top: var(--sp-2); } .mt-3 { margin-top: var(--sp-3); }
+.mt-4 { margin-top: var(--sp-4); } .mt-5 { margin-top: var(--sp-5); } .mt-6 { margin-top: var(--sp-6); }
+.mt-8 { margin-top: var(--sp-8); }
+.gap-2 { gap: var(--sp-2); } .gap-3 { gap: var(--sp-3); }
+.flex-row { display: flex; align-items: center; }
+.flex-col { display: flex; flex-direction: column; }
+.flex-1 { flex: 1; }
+.w-full { width: 100%; }
+.color-secondary { color: var(--on-surface-secondary); }
+.color-tertiary { color: var(--on-surface-tertiary); }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.fs-xs { font-size: var(--text-xs); } .fs-sm { font-size: var(--text-sm); } .fs-base { font-size: var(--text-base); }
+.fs-lg { font-size: var(--text-lg); } .fs-xl { font-size: var(--text-xl); } .fs-2xl { font-size: var(--text-2xl); }
+.fw-medium { font-weight: var(--weight-medium); } .fw-semibold { font-weight: var(--weight-semibold); } .fw-bold { font-weight: var(--weight-bold); }
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+@keyframes fadeInUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes slideInRight { from { opacity:0; transform:translateX(30px); } to { opacity:1; transform:translateX(0); } }
+@keyframes slideInLeft { from { opacity:0; transform:translateX(-20px); } to { opacity:1; transform:translateX(0); } }
+@keyframes scaleIn { from { opacity:0; transform:scale(0.92); } to { opacity:1; transform:scale(1); } }
+@keyframes springIn { 0% { opacity:0; transform:scale(0); } 60% { transform:scale(1.08); } 100% { opacity:1; transform:scale(1); } }
+@keyframes shimmer { 0% { background-position:-200% 0; } 100% { background-position:200% 0; } }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
+@keyframes sonar { 0% { transform:scale(1); opacity:0.6; } 100% { transform:scale(2.2); opacity:0; } }
+@keyframes spin { to { transform:rotate(360deg); } }
+@keyframes gradientShift { 0% { background-position:0% 50%; } 50% { background-position:100% 50%; } 100% { background-position:0% 50%; } }
+@keyframes dotBounce { 0%,80%,100% { transform:translateY(0); } 40% { transform:translateY(-8px); } }
+@keyframes slideOut { to { opacity:0; transform:translateX(80px); max-height:0; padding:0; margin:0; overflow:hidden; } }
+@keyframes progressFill { from { width:0; } }
+@keyframes numberPop { 0% { transform:scale(1); } 50% { transform:scale(1.3); } 100% { transform:scale(1); } }
+@keyframes toastIn { from { opacity:0; transform:translateY(20px) scale(0.95); } to { opacity:1; transform:translateY(0) scale(1); } }
+@keyframes toastOut { to { opacity:0; transform:translateY(20px) scale(0.95); } }
+@keyframes modalIn { from { opacity:0; transform:scale(0.95) translateY(8px); } to { opacity:1; transform:scale(1) translateY(0); } }
+
+/* ============================================================
+   PHONE FRAME
+   ============================================================ */
+.phone-frame {
+  width: 393px; height: 852px; border-radius: 44px;
+  border: 2px solid rgba(255,255,255,0.08);
+  overflow: hidden; display: flex; flex-direction: column;
+  background: var(--surface-0); position: relative;
+  box-shadow: var(--shadow-float), 0 0 0 1px rgba(255,255,255,0.05);
+}
+@media (max-width: 500px) {
+  .phone-frame { width:100%; height:100dvh; border-radius:0; border:none; box-shadow:none; }
+  body { background: var(--surface-0); }
+}
+
+/* ============================================================
+   SCREENS
+   ============================================================ */
+.screen { display:none; flex-direction:column; height:100%; }
+.screen.active { display:flex; animation: fadeIn var(--duration-normal) var(--ease); }
+
+/* ============================================================
+   APP BAR
+   ============================================================ */
+.app-bar {
+  padding: var(--sp-3) var(--sp-4); display:flex; align-items:center; gap:var(--sp-3);
+  background: var(--surface-0); min-height:56px; flex-shrink:0; position:relative; z-index:10;
+}
+.app-bar-title { font-size:var(--text-xl); font-weight:var(--weight-semibold); flex:1; letter-spacing:-0.3px; }
+.icon-btn {
+  width:44px; height:44px; border-radius:var(--r-full);
+  display:flex; align-items:center; justify-content:center;
+  border:none; background:transparent; cursor:pointer;
+  color:var(--on-surface-secondary); font-size:22px;
+  transition: background-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
+}
+.icon-btn:hover { background:var(--primary-surface); color:var(--on-surface); transform:scale(1.05); }
+.icon-btn:active { transform:scale(0.92); }
+
+/* ============================================================
+   SCROLL BODY
+   ============================================================ */
+.scroll-body {
+  flex:1; overflow-y:auto; padding:var(--sp-3) var(--sp-4); scroll-behavior:smooth;
+  scrollbar-width: thin; scrollbar-color: var(--outline) transparent;
+}
+.scroll-body::-webkit-scrollbar { width:4px; }
+.scroll-body::-webkit-scrollbar-track { background:transparent; }
+.scroll-body::-webkit-scrollbar-thumb { background:var(--outline); border-radius:var(--r-full); }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-filled {
+  display:inline-flex; align-items:center; justify-content:center; gap:var(--sp-2);
+  padding:var(--sp-3) var(--sp-6); border-radius:var(--r-full); min-height:44px;
+  background:var(--primary); color:var(--on-primary);
+  border:none; font-size:var(--text-base); font-weight:var(--weight-semibold);
+  cursor:pointer; width:100%; font-family:inherit; letter-spacing:-0.1px;
+  transition: box-shadow var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
+  box-shadow: var(--shadow-sm);
+}
+.btn-filled:hover { box-shadow:var(--shadow-md), var(--shadow-glow); transform:translateY(-1px); }
+.btn-filled:active { transform:scale(0.97) translateY(0); box-shadow:var(--shadow-xs); }
+
+.btn-outlined {
+  display:inline-flex; align-items:center; justify-content:center; gap:var(--sp-2);
+  padding:var(--sp-3) var(--sp-6); border-radius:var(--r-full); min-height:44px;
+  border:1.5px solid var(--outline); background:transparent;
+  font-size:var(--text-base); font-weight:var(--weight-medium);
+  cursor:pointer; color:var(--on-surface); font-family:inherit; width:100%;
+  transition: border-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease), background-color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
+}
+.btn-outlined:hover { border-color:var(--primary); color:var(--primary); background:var(--primary-surface); }
+.btn-outlined:active { transform:scale(0.97); }
+
+.btn-tonal {
+  display:inline-flex; align-items:center; justify-content:center; gap:var(--sp-2);
+  padding:var(--sp-3) var(--sp-6); border-radius:var(--r-full); min-height:44px;
+  background:var(--surface-3); color:var(--primary); border:none;
+  font-size:var(--text-sm); font-weight:var(--weight-semibold); cursor:pointer; font-family:inherit;
+  transition: background-color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
+}
+.btn-tonal:hover { background:var(--primary-surface-hover); transform:translateY(-1px); }
+.btn-tonal:active { transform:scale(0.97); }
+
+/* ============================================================
+   INPUTS
+   ============================================================ */
+.input-field {
+  width:100%; padding:var(--sp-3) var(--sp-4); border-radius:var(--r-md);
+  border:1.5px solid var(--outline); background:var(--surface-1);
+  font-size:var(--text-base); color:var(--on-surface); font-family:inherit;
+  outline:none;
+  transition: border-color var(--duration-normal) var(--ease), box-shadow var(--duration-normal) var(--ease);
+}
+.input-field:focus { border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-surface); }
+.input-field::placeholder { color:var(--on-surface-tertiary); }
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card {
+  background:var(--surface-1); border-radius:var(--r-lg); padding:var(--sp-4);
+  margin-bottom:var(--sp-3); cursor:pointer; box-shadow:var(--shadow-sm);
+  border:1px solid var(--outline-subtle);
+  transition: transform var(--duration-normal) var(--ease), box-shadow var(--duration-normal) var(--ease), border-color var(--duration-normal) var(--ease);
+  animation: fadeInUp var(--duration-slow) var(--ease-out) both;
+}
+.card:hover { transform:translateY(-2px); box-shadow:var(--shadow-lg); border-color:var(--outline); }
+.card:active { transform:scale(0.985) translateY(0); }
+.card:nth-child(1) { animation-delay:0ms; }
+.card:nth-child(2) { animation-delay:60ms; }
+.card:nth-child(3) { animation-delay:120ms; }
+.card:nth-child(4) { animation-delay:180ms; }
+
+.card-title { font-size:var(--text-base); font-weight:var(--weight-semibold); margin-bottom:var(--sp-1); display:flex; align-items:center; gap:var(--sp-2); letter-spacing:-0.2px; }
+.card-body { font-size:var(--text-sm); color:var(--on-surface-secondary); line-height:var(--leading-relaxed); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.card-footer { display:flex; align-items:center; gap:var(--sp-2); margin-top:var(--sp-3); flex-wrap:wrap; }
+.card-date { font-size:var(--text-xs); color:var(--on-surface-tertiary); margin-left:auto; }
+.card-actions { margin-top:var(--sp-3); display:flex; gap:var(--sp-2); align-items:center; }
+
+/* ============================================================
+   CHIPS & BADGES
+   ============================================================ */
+.chip {
+  display:inline-flex; align-items:center; padding:3px var(--sp-2); border-radius:var(--r-sm);
+  background:var(--surface-3); font-size:var(--text-xs); font-weight:var(--weight-medium);
+  color:var(--on-surface-secondary); animation: springIn var(--duration-slow) var(--ease-spring) both;
+}
+.badge {
+  display:inline-flex; align-items:center; gap:4px; padding:2px var(--sp-2);
+  border-radius:var(--r-full); font-size:var(--text-xs); font-weight:var(--weight-bold);
+  letter-spacing:0.3px;
+}
+.badge-usage { background:var(--primary-surface); color:var(--primary); }
+.badge-warning { background:var(--error-surface); color:var(--error); }
+
+/* ============================================================
+   SEGMENT TOGGLE
+   ============================================================ */
+.segment-toggle {
+  display:inline-flex; background:var(--surface-2); border-radius:var(--r-full);
+  padding:3px; gap:2px; role: tablist;
+}
+.segment-toggle button {
+  padding:8px 14px; border:none; background:transparent; min-height:36px;
+  font-size:var(--text-xs); font-weight:var(--weight-medium); cursor:pointer;
+  display:flex; align-items:center; gap:4px; border-radius:var(--r-full);
+  color:var(--on-surface-secondary); font-family:inherit;
+  transition: background-color var(--duration-normal) var(--ease), color var(--duration-normal) var(--ease), box-shadow var(--duration-normal) var(--ease);
+}
+.segment-toggle button.active {
+  background:var(--surface-1); color:var(--on-surface);
+  box-shadow:var(--shadow-sm); font-weight:var(--weight-semibold);
+}
+
+/* ============================================================
+   FAB
+   ============================================================ */
+.fab {
+  position:absolute; bottom:var(--sp-6); right:var(--sp-6);
+  width:60px; height:60px; border-radius:var(--r-full);
+  background:var(--primary); color:var(--on-primary);
+  border:none; cursor:pointer; font-size:28px;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:var(--shadow-lg), var(--shadow-glow);
+  transition: transform var(--duration-normal) var(--ease-spring), box-shadow var(--duration-normal) var(--ease);
+  z-index:10; animation: scaleIn var(--duration-slow) var(--ease-spring) both;
+  animation-delay:300ms;
+}
+.fab:hover { transform:scale(1.08) translateY(-2px); box-shadow:var(--shadow-xl), 0 0 30px rgba(108,92,231,0.25); }
+.fab:active { transform:scale(0.92); }
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+.toast {
+  position:fixed; bottom:100px; left:50%; transform:translateX(-50%);
+  background:var(--on-surface); color:var(--surface-0); padding:var(--sp-3) var(--sp-5);
+  border-radius:var(--r-full); font-size:var(--text-sm); font-weight:var(--weight-medium);
+  box-shadow:var(--shadow-xl); z-index:1000;
+  animation: toastIn var(--duration-normal) var(--ease-spring);
+}
+.toast.exit { animation: toastOut var(--duration-normal) var(--ease) forwards; }
+
+/* ============================================================
+   MODAL OVERLAY
+   ============================================================ */
+.modal-overlay {
+  position:absolute; inset:0; z-index:100;
+  background:rgba(0,0,0,0.4); backdrop-filter:blur(4px);
+  display:flex; align-items:center; justify-content:center; padding:var(--sp-6);
+  animation: fadeIn var(--duration-fast) var(--ease);
+}
+.modal-card {
+  background:var(--surface-1); border-radius:var(--r-xl); padding:var(--sp-6);
+  max-width:300px; width:100%; box-shadow:var(--shadow-xl);
+  animation: modalIn var(--duration-normal) var(--ease-spring);
+}
+.modal-title { font-size:var(--text-lg); font-weight:var(--weight-semibold); }
+.modal-body { font-size:var(--text-sm); color:var(--on-surface-secondary); margin-top:var(--sp-2); line-height:var(--leading-relaxed); }
+.modal-actions { display:flex; gap:var(--sp-2); margin-top:var(--sp-5); }
+.modal-actions button { flex:1; }
+
+/* ============================================================
+   LOGIN
+   ============================================================ */
+.login-bg {
+  height:100%; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg, var(--surface-2) 0%, var(--surface-0) 50%, var(--surface-3) 100%);
+  background-size:200% 200%; padding:var(--sp-6);
+}
+.login-bg.active-bg { animation: gradientShift 8s ease infinite; }
+.login-card {
+  width:100%; max-width:340px; background:var(--surface-1);
+  border-radius:var(--r-2xl); padding:var(--sp-8);
+  box-shadow:var(--shadow-xl); border:1px solid var(--outline-subtle);
+  animation: scaleIn var(--duration-slower) var(--ease-out);
+}
+.login-icon {
+  width:64px; height:64px; border-radius:var(--r-xl);
+  background:var(--primary-surface); display:flex; align-items:center; justify-content:center;
+  margin:0 auto var(--sp-4);
+}
+.login-icon .material-icons-round { font-size:32px; color:var(--primary); }
+.login-badge {
+  background:var(--surface-2); padding:var(--sp-2) var(--sp-3); border-radius:var(--r-full);
+  font-size:var(--text-xs); text-align:center; color:var(--on-surface-tertiary);
+  margin:var(--sp-5) 0;
+}
+.login-form { display:flex; flex-direction:column; gap:var(--sp-3); margin-top:var(--sp-2); }
+.input-label { font-size:var(--text-xs); font-weight:var(--weight-medium); color:var(--on-surface-secondary); margin-bottom:var(--sp-1); display:block; letter-spacing:0.2px; }
+.input-label-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+/* ============================================================
+   EDITOR
+   ============================================================ */
+.editor-title-input {
+  font-size:var(--text-2xl); font-weight:var(--weight-bold); border:none; background:transparent;
+  width:100%; padding:var(--sp-2) 0; outline:none; color:var(--on-surface);
+  font-family:inherit; letter-spacing:-0.5px;
+}
+.editor-title-input::placeholder { color:var(--on-surface-tertiary); }
+.editor-divider { border:none; border-top:1px solid var(--outline-subtle); margin:var(--sp-2) 0; }
+.editor-body {
+  flex:1; border:none; background:transparent; width:100%; resize:none;
+  font-size:var(--text-base); line-height:var(--leading-relaxed); outline:none;
+  color:var(--on-surface); font-family:inherit; padding:var(--sp-2) 0;
+}
+.editor-body::placeholder { color:var(--on-surface-tertiary); }
+.editor-bottom {
+  display:flex; gap:var(--sp-3); padding:var(--sp-3) var(--sp-4);
+  border-top:1px solid var(--outline-subtle); background:var(--surface-1);
+  align-items:center; flex-shrink:0;
+}
+.save-dot { width:8px; height:8px; border-radius:50%; transition: background-color var(--duration-normal) var(--ease), opacity var(--duration-normal) var(--ease); }
+.save-dot.unsaved { background:var(--warning); }
+.save-dot.saved { background:var(--success); animation:pulse 1s ease 2; }
+.save-dot.hidden { opacity:0; }
+
+.tags-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:var(--sp-1) 0; min-height:32px; }
+.tag-chip {
+  display:inline-flex; align-items:center; gap:4px; padding:3px 10px;
+  border-radius:var(--r-full); background:var(--surface-3);
+  font-size:var(--text-xs); font-weight:var(--weight-medium); color:var(--on-surface-secondary);
+  cursor:pointer; border:none;
+  transition: background-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease);
+  animation: springIn var(--duration-slow) var(--ease-spring) both;
+}
+.tag-chip:hover { background:var(--error-surface); color:var(--error); }
+.tag-input {
+  border:none; background:transparent; outline:none; font-size:var(--text-xs);
+  color:var(--on-surface-secondary); font-family:inherit; width:80px; padding:4px;
+}
+.tag-input::placeholder { color:var(--on-surface-tertiary); }
+
+.mic-btn {
+  width:52px; height:52px; border-radius:50%;
+  background:var(--primary-surface); border:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--primary); font-size:24px;
+  transition: background-color var(--duration-normal) var(--ease), transform var(--duration-normal) var(--ease), color var(--duration-fast) var(--ease);
+  position:relative; flex-shrink:0;
+}
+.mic-btn:hover { background:var(--primary-surface-hover); transform:scale(1.05); }
+.mic-btn.recording { background:var(--error); color:white; }
+.mic-btn.recording::after {
+  content:''; position:absolute; inset:-6px; border-radius:50%;
+  border:2px solid var(--error); animation:sonar 1.5s ease-out infinite;
+}
+
+/* ============================================================
+   BRAINSTORM
+   ============================================================ */
+.memo-banner {
+  padding:var(--sp-3) var(--sp-4); background:var(--surface-2);
+  border-bottom:1px solid var(--outline-subtle); flex-shrink:0;
+}
+
+.chat-area {
+  flex:1; overflow-y:auto; padding:var(--sp-4); scroll-behavior:smooth;
+  scrollbar-width:thin; scrollbar-color:var(--outline) transparent;
+}
+.chat-area::-webkit-scrollbar { width:4px; }
+.chat-area::-webkit-scrollbar-thumb { background:var(--outline); border-radius:var(--r-full); }
+
+.chat-empty { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center; }
+
+.bubble { max-width:82%; padding:var(--sp-3) var(--sp-4); border-radius:var(--r-lg); margin-bottom:var(--sp-3); line-height:var(--leading-relaxed); font-size:var(--text-sm); }
+.bubble-user { background:var(--primary); color:var(--on-primary); margin-left:auto; border-bottom-right-radius:var(--sp-1); animation:slideInRight var(--duration-normal) var(--ease-out) both; }
+.bubble-ai { background:var(--surface-2); color:var(--on-surface); margin-right:auto; border-bottom-left-radius:var(--sp-1); animation:slideInLeft var(--duration-normal) var(--ease-out) both; border:1px solid var(--outline-subtle); }
+.bubble-label { display:flex; align-items:center; gap:4px; font-size:var(--text-xs); font-weight:var(--weight-semibold); color:var(--primary); margin-bottom:var(--sp-2); }
+.bubble strong { font-weight:var(--weight-semibold); }
+
+.typing-dots { display:flex; gap:4px; padding:var(--sp-1) 0; }
+.typing-dots span { width:7px; height:7px; border-radius:50%; background:var(--on-surface-tertiary); animation:dotBounce 1.4s ease infinite; }
+.typing-dots span:nth-child(2) { animation-delay:0.16s; }
+.typing-dots span:nth-child(3) { animation-delay:0.32s; }
+
+.chat-input-bar { display:flex; gap:var(--sp-2); padding:var(--sp-3) var(--sp-4); border-top:1px solid var(--outline-subtle); align-items:end; flex-shrink:0; background:var(--surface-1); }
+.chat-input {
+  flex:1; padding:var(--sp-3) var(--sp-4); border-radius:var(--r-2xl);
+  border:1.5px solid var(--outline); background:var(--surface-0);
+  font-size:var(--text-sm); outline:none; color:var(--on-surface);
+  font-family:inherit; resize:none; min-height:44px; max-height:120px;
+  transition: border-color var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
+  field-sizing: content;
+}
+.chat-input:focus { border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-surface); }
+.send-btn {
+  width:44px; height:44px; border-radius:50%;
+  background:var(--primary); color:var(--on-primary);
+  border:none; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  font-size:20px; flex-shrink:0;
+  transition: box-shadow var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
+  box-shadow:var(--shadow-sm);
+}
+.send-btn:hover { box-shadow:var(--shadow-md), var(--shadow-glow); transform:scale(1.05); }
+.send-btn:active { transform:scale(0.9); }
+.send-btn:disabled { opacity:0.4; cursor:not-allowed; transform:none; box-shadow:none; }
+
+.avatar {
+  width:80px; height:80px; border-radius:50%;
+  background:linear-gradient(135deg, var(--primary), var(--primary-light));
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:var(--shadow-lg); animation:scaleIn var(--duration-slower) var(--ease-spring);
+  flex-shrink:0;
+}
+.avatar span { font-size:28px; font-weight:var(--weight-bold); color:white; }
+
+/* Structured cards */
+.section-header { display:flex; align-items:center; gap:var(--sp-2); margin:var(--sp-5) 0 var(--sp-3); animation:slideInLeft var(--duration-normal) var(--ease-out) both; }
+.section-header .material-icons-round { font-size:20px; color:var(--primary); }
+.section-header span { font-size:var(--text-sm); font-weight:var(--weight-semibold); color:var(--primary); }
+
+.idea-card {
+  background:var(--surface-1); border-radius:var(--r-md); padding:var(--sp-4);
+  margin-bottom:var(--sp-2); box-shadow:var(--shadow-xs); border:1px solid var(--outline-subtle);
+  transition: transform var(--duration-normal) var(--ease), box-shadow var(--duration-normal) var(--ease);
+  animation:scaleIn var(--duration-slow) var(--ease-out) both;
+}
+.idea-card:nth-child(2) { animation-delay:50ms; } .idea-card:nth-child(3) { animation-delay:100ms; }
+.idea-card:nth-child(4) { animation-delay:150ms; } .idea-card:nth-child(5) { animation-delay:200ms; }
+.idea-card:hover { transform:translateY(-1px); box-shadow:var(--shadow-md); }
+.idea-card-title { font-size:var(--text-sm); font-weight:var(--weight-semibold); display:flex; align-items:center; justify-content:space-between; }
+.idea-card-desc { font-size:var(--text-sm); color:var(--on-surface-secondary); margin-top:var(--sp-2); line-height:var(--leading-relaxed); }
+
+.procon-card { background:var(--surface-1); border-radius:var(--r-md); padding:var(--sp-4); margin-bottom:var(--sp-2); box-shadow:var(--shadow-xs); border:1px solid var(--outline-subtle); animation:scaleIn var(--duration-slow) var(--ease-out) both; }
+.procon-grid { display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-4); margin-top:var(--sp-3); }
+.procon-col h4 { font-size:var(--text-xs); font-weight:var(--weight-semibold); display:flex; align-items:center; gap:4px; margin-bottom:var(--sp-2); }
+.procon-col li { font-size:var(--text-sm); margin-bottom:4px; list-style:none; color:var(--on-surface-secondary); line-height:var(--leading-normal); }
+
+.action-card { background:var(--surface-1); border-radius:var(--r-md); overflow:hidden; margin-bottom:var(--sp-2); box-shadow:var(--shadow-xs); border:1px solid var(--outline-subtle); animation:scaleIn var(--duration-slow) var(--ease-out) both; }
+.action-item { display:flex; align-items:center; gap:var(--sp-3); padding:var(--sp-3) var(--sp-4); cursor:pointer; min-height:44px; transition: background-color var(--duration-fast) var(--ease); border-radius:var(--r-sm); }
+.action-item:hover { background:var(--primary-surface); }
+.action-item + .action-item { border-top:1px solid var(--outline-subtle); }
+.editor-checklist-item { display:flex; align-items:center; gap:var(--sp-3); padding:var(--sp-2) 0; min-height:36px; }
+.editor-checklist-item + .editor-checklist-item { border-top:1px solid var(--outline-subtle); }
+.action-item input[type="checkbox"] { accent-color:var(--primary); width:18px; height:18px; cursor:pointer; }
+.action-item label { flex:1; font-size:var(--text-sm); cursor:pointer; transition: color var(--duration-fast) var(--ease); color:var(--on-surface); }
+.action-item label.checked { text-decoration:line-through; color:var(--on-surface-tertiary); }
+.priority-badge { font-size:var(--text-xs); font-weight:var(--weight-bold); padding:2px 8px; border-radius:var(--r-full); letter-spacing:0.3px; }
+.priority-high { background:var(--error-surface); color:var(--error); }
+.priority-medium { background:var(--warning-surface); color:var(--gold); }
+.priority-low { background:var(--success-surface); color:var(--success-text); }
+
+.question-card { background:var(--surface-1); border-radius:var(--r-md); padding:var(--sp-4); margin-bottom:var(--sp-2); box-shadow:var(--shadow-xs); border:1px solid var(--outline-subtle); animation:scaleIn var(--duration-slow) var(--ease-out) both; }
+.question-item { display:flex; gap:var(--sp-2); margin-bottom:var(--sp-2); font-size:var(--text-sm); line-height:var(--leading-relaxed); color:var(--on-surface-secondary); }
+.question-item:last-child { margin-bottom:0; }
+.question-item .material-icons-round { font-size:18px; color:var(--primary); flex-shrink:0; margin-top:2px; }
+
+/* ============================================================
+   SETTINGS
+   ============================================================ */
+.settings-section {
+  font-size:var(--text-xs); font-weight:var(--weight-semibold); text-transform:uppercase;
+  letter-spacing:0.5px; color:var(--on-surface-tertiary); margin:var(--sp-6) 0 var(--sp-2);
+  animation:fadeInUp var(--duration-normal) var(--ease-out) both;
+}
+.settings-section:first-child { margin-top:var(--sp-2); }
+.settings-card {
+  background:var(--surface-1); border-radius:var(--r-lg); overflow:hidden;
+  margin-bottom:var(--sp-2); box-shadow:var(--shadow-xs); border:1px solid var(--outline-subtle);
+  animation:fadeInUp var(--duration-normal) var(--ease-out) both;
+}
+.settings-row { display:flex; align-items:center; gap:var(--sp-3); padding:var(--sp-4); }
+.settings-row + .settings-row { border-top:1px solid var(--outline-subtle); }
+.settings-row .material-icons-round { font-size:22px; color:var(--primary); flex-shrink:0; }
+.settings-row .info { flex:1; }
+.settings-row .info h3 { font-size:var(--text-sm); font-weight:var(--weight-medium); }
+.settings-row .info p { font-size:var(--text-xs); color:var(--on-surface-secondary); margin-top:2px; }
+.settings-hint { font-size:var(--text-xs); color:var(--on-surface-tertiary); margin-top:var(--sp-1); line-height:var(--leading-relaxed); }
+
+.radio-row { display:flex; align-items:center; gap:var(--sp-3); padding:var(--sp-3) var(--sp-4); cursor:pointer; min-height:44px; transition: background-color var(--duration-fast) var(--ease); }
+.radio-row:hover { background:var(--primary-surface); }
+.radio-row + .radio-row { border-top:1px solid var(--outline-subtle); }
+.radio-row input[type="radio"] { accent-color:var(--primary); width:18px; height:18px; }
+
+.sub-progress { height:6px; background:var(--surface-3); border-radius:var(--r-full); overflow:hidden; margin:var(--sp-3) 0; }
+.sub-progress-fill { height:100%; border-radius:var(--r-full); background:linear-gradient(90deg, var(--primary), var(--primary-light)); animation:progressFill 1s var(--ease-out) both; }
+
+.upgrade-btn {
+  display:flex; align-items:center; justify-content:center; gap:var(--sp-2);
+  padding:var(--sp-3); border-radius:var(--r-md); border:none; cursor:pointer;
+  font-size:var(--text-sm); font-weight:var(--weight-semibold); font-family:inherit;
+  background:linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color:var(--on-primary); width:100%; min-height:44px;
+  transition: transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
+  box-shadow:var(--shadow-sm);
+}
+.upgrade-btn:hover { transform:translateY(-1px); box-shadow:var(--shadow-md), var(--shadow-glow); }
+
+/* ============================================================
+   MISC
+   ============================================================ */
+.page-controls { position:fixed; top:20px; right:20px; z-index:100; }
+@media (max-width:500px) { .page-controls { top:8px; right:8px; } }
+.page-controls button {
+  padding:var(--sp-2) var(--sp-4); border-radius:var(--r-full);
+  border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.06);
+  cursor:pointer; font-size:var(--text-sm); font-family:inherit; color:rgba(255,255,255,0.7);
+  backdrop-filter:blur(8px);
+  transition: background-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease);
+}
+.page-controls button:hover { background:rgba(255,255,255,0.12); color:white; }
+
+.btn-brainstorm {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:var(--sp-2) var(--sp-3); border-radius:var(--r-full); min-height:44px;
+  border:1.5px solid var(--outline); background:transparent;
+  font-size:var(--text-xs); font-weight:var(--weight-medium); cursor:pointer;
+  color:var(--on-surface-secondary); font-family:inherit;
+  transition: border-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease), background-color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
+}
+.btn-brainstorm:hover { border-color:var(--primary); color:var(--primary); background:var(--primary-surface); }
+.btn-brainstorm:active { transform:scale(0.95); }
+
+.btn-delete {
+  width:44px; height:44px; border-radius:var(--r-full); border:none;
+  background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  color:var(--on-surface-tertiary);
+  transition: background-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease);
+}
+.btn-delete:hover { background:var(--error-surface); color:var(--error); }
+
+.stat-card { display:flex; flex-direction:column; align-items:center; padding:var(--sp-4); background:var(--surface-2); border-radius:var(--r-md); flex:1; }
+.stat-number { font-size:var(--text-2xl); font-weight:var(--weight-bold); color:var(--primary); }
+.stat-label { font-size:var(--text-xs); color:var(--on-surface-secondary); margin-top:2px; }
+
+.empty-state { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center; padding:var(--sp-8); animation:fadeIn var(--duration-slow) var(--ease); }
+
+/* Theme transitions - explicit properties only */
+.phone-frame, .app-bar, .card, .settings-card, .bubble-ai, .input-field, .chat-input,
+.login-card, .editor-bottom, .settings-row, .segment-toggle, .surface-transition {
+  transition: background-color var(--duration-slow) var(--ease), color var(--duration-slow) var(--ease),
+              border-color var(--duration-slow) var(--ease), box-shadow var(--duration-slow) var(--ease);
+}
+</style>
+</head>
+<body>
+<div class="page-controls">
+  <button onclick="toggleTheme()" aria-label="Toggle dark mode">Toggle theme</button>
+</div>
+
+<div class="phone-frame" id="app">
+
+  <!-- LOGIN -->
+  <div class="screen active" id="screen-login">
+    <div class="login-bg active-bg">
+      <div class="login-card" role="main">
+        <div class="login-icon" aria-hidden="true"><span class="material-icons-round">psychology</span></div>
+        <h1 class="fs-2xl fw-bold text-center" style="letter-spacing:-0.5px">MemoMind</h1>
+        <p class="fs-sm color-secondary text-center mt-1">Capture ideas. Brainstorm with AI.</p>
+        <div class="login-badge" role="status">Web preview — tap Sign In to explore</div>
+        <form class="login-form" onsubmit="event.preventDefault();navigateTo('screen-list')" autocomplete="on">
+          <div>
+            <label for="login-email" class="input-label">Email</label>
+            <input class="input-field" id="login-email" type="email" value="demo@memomind.app" autocomplete="email">
+          </div>
+          <div>
+            <label for="login-password" class="input-label">Password</label>
+            <input class="input-field" id="login-password" type="password" value="demo123" autocomplete="current-password">
+          </div>
+          <button class="btn-filled" type="submit">Sign In</button>
+          <button class="btn-outlined" type="button" onclick="navigateTo('screen-list')">
+            <span style="font-weight:700;font-size:18px" aria-hidden="true">G</span> Continue with Google
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMO LIST -->
+  <div class="screen" id="screen-list">
+    <div class="app-bar">
+      <h1 class="app-bar-title">MemoMind</h1>
+      <button class="icon-btn" aria-label="Search memos"><span class="material-icons-round">search</span></button>
+      <button class="icon-btn" onclick="navigateTo('screen-settings')" aria-label="Settings"><span class="material-icons-round">settings</span></button>
+      <button class="icon-btn" onclick="navigateTo('screen-profile')" aria-label="Profile"><span class="material-icons-round">person_outline</span></button>
+    </div>
+    <div class="scroll-body" id="memo-list" role="list"></div>
+    <button class="fab" onclick="openEditor(null)" aria-label="Create new memo">
+      <span class="material-icons-round" aria-hidden="true">add</span>
+    </button>
+  </div>
+
+  <!-- EDITOR -->
+  <div class="screen" id="screen-editor">
+    <div class="app-bar">
+      <button class="icon-btn" onclick="navigateTo('screen-list')" aria-label="Back to memo list"><span class="material-icons-round">arrow_back</span></button>
+      <h1 class="app-bar-title" id="editor-title-bar">New Memo</h1>
+      <span class="badge" id="editor-type-badge" style="display:none;font-size:var(--text-xs)"></span>
+      <div aria-live="polite"><div class="save-dot hidden" id="save-dot"></div></div>
+      <div class="segment-toggle" role="tablist" aria-label="Memo mode">
+        <button class="active" role="tab" aria-selected="true" onclick="setEditorMode(this,'freeform')"><span class="material-icons-round" style="font-size:14px" aria-hidden="true">chat_bubble_outline</span> Free</button>
+        <button role="tab" aria-selected="false" onclick="setEditorMode(this,'structured')"><span class="material-icons-round" style="font-size:14px" aria-hidden="true">dashboard</span> Cards</button>
+      </div>
+      <button class="icon-btn" id="editor-brainstorm-btn" onclick="openBrainstorm()" style="display:none" aria-label="Brainstorm with Claude"><span class="material-icons-round">psychology</span></button>
+    </div>
+    <div class="scroll-body flex-col">
+      <label for="editor-title" class="input-label-hidden">Memo title</label>
+      <input class="editor-title-input" id="editor-title" placeholder="Title" oninput="triggerAutoSave();updateTypeBadge(detectMemoType(this.value,document.getElementById('editor-body').value))">
+      <div class="tags-row" id="editor-tags" aria-label="Tags"></div>
+      <div id="editor-checklist"></div>
+      <hr class="editor-divider" aria-hidden="true">
+      <label for="editor-body" class="input-label-hidden">Memo content</label>
+      <textarea class="editor-body" id="editor-body" placeholder="Start writing your idea..." oninput="triggerAutoSave()"></textarea>
+    </div>
+    <div class="editor-bottom">
+      <button class="btn-filled" style="flex:1" onclick="saveMemo()">Save</button>
+      <button class="mic-btn" id="mic-btn" onmousedown="startMic()" onmouseup="stopMic()" aria-label="Hold to record voice memo">
+        <span class="material-icons-round" aria-hidden="true">mic</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- BRAINSTORM -->
+  <div class="screen" id="screen-brainstorm">
+    <div class="app-bar">
+      <button class="icon-btn" onclick="navigateTo('screen-list')" aria-label="Back to memo list"><span class="material-icons-round">arrow_back</span></button>
+      <h1 class="app-bar-title"><span class="flex-row gap-2">AI Assist <span class="badge badge-usage" id="usage-badge">3 left</span></span></h1>
+      <div class="segment-toggle" id="brainstorm-mode-toggle" role="tablist" aria-label="Response mode">
+        <button class="active" role="tab" aria-selected="true" onclick="setBrainstormMode(this,'freeform')"><span class="material-icons-round" style="font-size:14px" aria-hidden="true">chat_bubble_outline</span> Chat</button>
+        <button role="tab" aria-selected="false" onclick="setBrainstormMode(this,'structured')"><span class="material-icons-round" style="font-size:14px" aria-hidden="true">dashboard</span> Cards</button>
+      </div>
+    </div>
+    <div class="memo-banner" id="brainstorm-banner"></div>
+    <div class="chat-area" id="chat-area" role="log" aria-live="polite">
+      <div class="chat-empty">
+        <span class="material-icons-round color-tertiary" style="font-size:52px;opacity:0.4" aria-hidden="true">psychology</span>
+        <p class="fs-lg fw-semibold mt-4">Start brainstorming!</p>
+        <p class="fs-sm color-tertiary mt-1">Type a message or tap the button below</p>
+        <button class="btn-tonal mt-5" onclick="sendBrainstorm('Help me brainstorm on this idea!')">
+          <span class="material-icons-round" style="font-size:16px" aria-hidden="true">auto_awesome</span> Brainstorm this memo
+        </button>
+      </div>
+    </div>
+    <div class="chat-input-bar">
+      <label for="chat-input" class="input-label-hidden">Message to Claude</label>
+      <textarea class="chat-input" id="chat-input" rows="1" placeholder="Ask Claude to brainstorm..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendBrainstorm()}"></textarea>
+      <button class="send-btn" onclick="sendBrainstorm()" id="send-btn" aria-label="Send message"><span class="material-icons-round" aria-hidden="true">send</span></button>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="screen" id="screen-settings">
+    <div class="app-bar">
+      <button class="icon-btn" onclick="navigateTo('screen-list')" aria-label="Back to memo list"><span class="material-icons-round">arrow_back</span></button>
+      <h1 class="app-bar-title">Settings</h1>
+    </div>
+    <div class="scroll-body">
+      <h2 class="settings-section">Subscription</h2>
+      <div class="settings-card">
+        <div class="settings-row">
+          <span class="material-icons-round" style="font-size:28px" aria-hidden="true">person_outline</span>
+          <div class="info">
+            <h3>Free Plan</h3>
+            <p>3 of 5 brainstorms left today</p>
+          </div>
+        </div>
+        <div style="padding:0 var(--sp-4)">
+          <div class="sub-progress" role="progressbar" aria-valuenow="2" aria-valuemin="0" aria-valuemax="5"><div class="sub-progress-fill" style="width:40%"></div></div>
+        </div>
+        <div style="padding:0 var(--sp-4) var(--sp-4)">
+          <button class="upgrade-btn" onclick="showToast('Subscription coming soon!')">
+            <span class="material-icons-round" style="font-size:18px" aria-hidden="true">workspace_premium</span> Upgrade to Premium
+          </button>
+        </div>
+      </div>
+      <p class="settings-hint">Premium gives you unlimited brainstorms and supports MemoMind development.</p>
+
+      <h2 class="settings-section">Appearance</h2>
+      <div class="settings-card" role="radiogroup" aria-label="Theme preference">
+        <label class="radio-row"><input type="radio" name="theme" value="system" checked onchange="applyTheme()"> System</label>
+        <label class="radio-row"><input type="radio" name="theme" value="light" onchange="applyTheme()"> Light</label>
+        <label class="radio-row"><input type="radio" name="theme" value="dark" onchange="applyTheme()"> Dark</label>
+      </div>
+
+      <h2 class="settings-section">Sync</h2>
+      <div class="settings-card">
+        <div class="settings-row">
+          <span class="material-icons-round" style="color:var(--success-text)" aria-hidden="true">cloud_done</span>
+          <div class="info"><h3>Online</h3><p>Memos are syncing to the cloud</p></div>
+        </div>
+      </div>
+
+      <h2 class="settings-section">Voice Input</h2>
+      <div class="settings-card">
+        <div class="settings-row">
+          <span class="material-icons-round" aria-hidden="true">record_voice_over</span>
+          <div class="info"><h3>On-device recognition</h3><p>Free, works offline</p></div>
+          <span class="material-icons-round" style="color:var(--success-text);font-size:18px" aria-hidden="true">check_circle</span>
+        </div>
+        <div class="settings-row">
+          <span class="material-icons-round" aria-hidden="true">cloud</span>
+          <div class="info"><h3>Whisper fallback</h3><p>Enhanced accuracy when on-device fails</p></div>
+          <span class="material-icons-round" style="color:var(--success-text);font-size:18px" aria-hidden="true">check_circle</span>
+        </div>
+      </div>
+      <p class="text-center mt-8 fs-xs color-tertiary">MemoMind v1.0.0</p>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="screen" id="screen-profile">
+    <div class="app-bar">
+      <button class="icon-btn" onclick="navigateTo('screen-list')" aria-label="Back to memo list"><span class="material-icons-round">arrow_back</span></button>
+      <h1 class="app-bar-title">Profile</h1>
+    </div>
+    <div class="scroll-body flex-col" style="align-items:center;padding-top:var(--sp-8)">
+      <div class="avatar" aria-hidden="true">
+        <span id="profile-initials">DU</span>
+      </div>
+      <h2 class="fs-xl fw-bold mt-4" style="letter-spacing:-0.3px" id="profile-name">Demo User</h2>
+      <p class="fs-sm color-secondary mt-1" id="profile-email">demo@memomind.app</p>
+
+      <div class="flex-row gap-3 mt-6 w-full">
+        <div class="stat-card" style="animation:fadeInUp var(--duration-normal) var(--ease-out) both;animation-delay:100ms">
+          <div class="stat-number" id="stat-memos">5</div>
+          <div class="stat-label">Memos</div>
+        </div>
+        <div class="stat-card" style="animation:fadeInUp var(--duration-normal) var(--ease-out) both;animation-delay:200ms">
+          <div class="stat-number" id="stat-lists">2</div>
+          <div class="stat-label">Lists</div>
+        </div>
+        <div class="stat-card" style="animation:fadeInUp var(--duration-normal) var(--ease-out) both;animation-delay:300ms">
+          <div class="stat-number" id="stat-ideas">2</div>
+          <div class="stat-label">Ideas</div>
+        </div>
+      </div>
+
+      <div class="w-full mt-6">
+        <div class="settings-card">
+          <div class="settings-row" style="cursor:pointer" onclick="navigateTo('screen-settings')" role="link" tabindex="0" onkeydown="if(event.key==='Enter')navigateTo('screen-settings')">
+            <span class="material-icons-round" aria-hidden="true">settings</span>
+            <div class="info"><h3>Settings</h3></div>
+            <span class="material-icons-round color-tertiary" style="font-size:18px" aria-hidden="true">chevron_right</span>
+          </div>
+        </div>
+      </div>
+      <div style="flex:1"></div>
+      <button class="btn-outlined" style="color:var(--error);border-color:var(--error);margin-bottom:var(--sp-6)" onclick="navigateTo('screen-login')">
+        <span class="material-icons-round" style="font-size:18px" aria-hidden="true">logout</span> Sign Out
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const memos = [
+  { id:'1', title:'App idea: habit tracker with AI coaching', body:'What if there was a habit tracker that uses AI to understand WHY you break habits and gives personalized coaching? Not just reminders, but actual behavioral insights.', tags:['app-idea','AI'], mode:'freeform', type:'idea', date:'2 hours ago', sync:'synced', items:[] },
+  { id:'2', title:'Grocery list', body:'', tags:['shopping'], mode:'freeform', type:'checklist', date:'3 hours ago', sync:'synced', items:[{text:'Eggs (free range)',done:true},{text:'Sourdough bread',done:true},{text:'Avocados',done:false},{text:'Greek yogurt',done:false},{text:'Chicken thighs',done:false},{text:'Spinach',done:false},{text:'Olive oil',done:false}] },
+  { id:'3', title:'Podcast episode topics', body:"Need to brainstorm topics for next month's episodes. Something around developer productivity and AI tools. Maybe interview format?", tags:['podcast','content'], mode:'structured', type:'idea', date:'Yesterday', sync:'synced', items:[] },
+  { id:'4', title:'Weekend project: smart garden monitor', body:'ESP32 + soil moisture sensors + camera. Could use Claude to analyze plant health from photos. Solar powered?', tags:['hardware','garden'], mode:'freeform', type:'idea', date:'3 days ago', sync:'pending', items:[] },
+  { id:'5', title:'Before vacation', body:'', tags:['tasks'], mode:'freeform', type:'task', date:'4 days ago', sync:'synced', items:[{text:'Cancel gym membership',done:false},{text:'Set up mail forwarding',done:false},{text:'Water plants schedule for neighbor',done:true},{text:'Download offline maps',done:false},{text:'Confirm hotel booking',done:true}] },
+];
+
+// AUTO-DETECT memo type from title/body
+function detectMemoType(title, body) {
+  const text = (title + ' ' + body).toLowerCase();
+  const checklistWords = ['list','grocery','groceries','shopping','buy','pick up','get','todo','to-do','to do','pack','checklist'];
+  const taskWords = ['before','deadline','need to','have to','must','finish','complete','schedule','appointment','call','email','fix','repair','clean','prepare'];
+  const ideaWords = ['idea','what if','maybe','could','concept','project','app','startup','business','product','design','build','create'];
+  if (checklistWords.some(w => text.includes(w))) return 'checklist';
+  if (taskWords.some(w => text.includes(w))) return 'task';
+  if (ideaWords.some(w => text.includes(w))) return 'idea';
+  return 'note';
+}
+
+const typeConfig = {
+  idea:      { icon:'lightbulb',       color:'var(--primary)',               label:'Idea',      aiAction:'Brainstorm this idea',     aiIcon:'auto_awesome' },
+  checklist: { icon:'checklist',       color:'var(--success-text)',          label:'Checklist',  aiAction:'What am I missing?',       aiIcon:'add_circle_outline' },
+  task:      { icon:'task_alt',        color:'var(--gold)',                  label:'Tasks',      aiAction:'Break into steps',          aiIcon:'account_tree' },
+  note:      { icon:'sticky_note_2',   color:'var(--on-surface-secondary)', label:'Note',       aiAction:'Help with this',            aiIcon:'auto_awesome' },
+};
+
+let currentMemoId = null, brainstormMode = 'freeform', isSending = false, editorTags = [], autoSaveTimeout = null;
+
+// NAV
+function navigateTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const screen = document.getElementById(id);
+  screen.classList.add('active');
+  if (id === 'screen-list') { renderMemoList(); updateProfileStats(); }
+  // Scope login gradient to active only
+  const loginBg = document.querySelector('.login-bg');
+  if (loginBg) loginBg.classList.toggle('active-bg', id === 'screen-login');
+}
+
+function updateProfileStats() {
+  const el = document.getElementById('stat-memos');
+  if (el) el.textContent = memos.length;
+  const lists = document.getElementById('stat-lists');
+  if (lists) lists.textContent = memos.filter(m => m.type === 'checklist' || m.type === 'task').length;
+  const ideas = document.getElementById('stat-ideas');
+  if (ideas) ideas.textContent = memos.filter(m => m.type === 'idea').length;
+}
+
+// TOAST
+function showToast(msg) {
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+  const t = document.createElement('div');
+  t.className = 'toast'; t.setAttribute('role','alert'); t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => { t.classList.add('exit'); setTimeout(() => t.remove(), 300); }, 2000);
+}
+
+// MODAL
+function showModal(title, body, onConfirm) {
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.setAttribute('role','dialog'); overlay.setAttribute('aria-modal','true'); overlay.setAttribute('aria-label', title);
+  overlay.innerHTML = `<div class="modal-card">
+    <div class="modal-title">${escapeHtml(title)}</div>
+    <div class="modal-body">${escapeHtml(body)}</div>
+    <div class="modal-actions">
+      <button class="btn-outlined" style="min-height:40px" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+      <button class="btn-filled" style="min-height:40px;background:var(--error)" id="modal-confirm">Delete</button>
+    </div>
+  </div>`;
+  document.getElementById('app').appendChild(overlay);
+  const confirmBtn = document.getElementById('modal-confirm');
+  confirmBtn.focus();
+  confirmBtn.onclick = () => { overlay.remove(); onConfirm(); };
+  overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
+}
+
+// MEMO LIST
+function renderMemoList() {
+  const container = document.getElementById('memo-list');
+  if (memos.length === 0) {
+    container.innerHTML = `<div class="empty-state">
+      <span class="material-icons-round color-tertiary" style="font-size:64px;opacity:0.3" aria-hidden="true">note_add</span>
+      <p class="fs-lg fw-semibold mt-4 color-secondary">No memos yet</p>
+      <p class="fs-sm color-tertiary mt-1">Tap + to capture your first idea</p>
+    </div>`;
+    return;
+  }
+  container.innerHTML = memos.map((m, i) => {
+    const syncIcon = m.sync === 'synced' ? 'cloud_done' : 'cloud_upload';
+    const syncColor = m.sync === 'synced' ? 'var(--primary)' : 'var(--on-surface-tertiary)';
+    const tc = typeConfig[m.type] || typeConfig.note;
+    const hasItems = m.items && m.items.length > 0;
+    const doneCount = hasItems ? m.items.filter(x => x.done).length : 0;
+    const totalCount = hasItems ? m.items.length : 0;
+    const progressPct = totalCount > 0 ? Math.round(doneCount/totalCount*100) : 0;
+
+    // Body preview: show checklist items or text
+    let bodyPreview = '';
+    if (hasItems) {
+      bodyPreview = m.items.slice(0,3).map(x =>
+        `<span style="display:flex;align-items:center;gap:6px;font-size:var(--text-sm);color:var(--on-surface-secondary);line-height:1.6">` +
+        `<span class="material-icons-round" style="font-size:16px;color:${x.done ? 'var(--success-text)' : 'var(--on-surface-tertiary)'}">${x.done ? 'check_circle' : 'radio_button_unchecked'}</span>` +
+        `<span style="${x.done ? 'text-decoration:line-through;opacity:0.5' : ''}">${escapeHtml(x.text)}</span></span>`
+      ).join('') + (totalCount > 3 ? `<span class="fs-xs color-tertiary">+${totalCount - 3} more</span>` : '');
+    } else {
+      bodyPreview = `<div class="card-body">${escapeHtml(m.body)}</div>`;
+    }
+
+    return `<div class="card" style="animation-delay:${i*60}ms" role="listitem" onclick="openEditor('${m.id}')">
+      <div class="card-title">
+        <span class="material-icons-round" style="font-size:18px;color:${tc.color}" aria-hidden="true">${tc.icon}</span>
+        <span style="flex:1">${escapeHtml(m.title)}</span>
+        <span class="material-icons-round" style="font-size:16px;color:${syncColor}" aria-label="${m.sync === 'synced' ? 'Synced' : 'Pending sync'}">${syncIcon}</span>
+      </div>
+      ${bodyPreview}
+      ${hasItems ? `<div style="display:flex;align-items:center;gap:var(--sp-2);margin-top:var(--sp-2)">
+        <div style="flex:1;height:4px;background:var(--surface-3);border-radius:var(--r-full);overflow:hidden">
+          <div style="height:100%;width:${progressPct}%;background:var(--success-text);border-radius:var(--r-full);transition:width 0.5s var(--ease)"></div>
+        </div>
+        <span class="fs-xs color-tertiary">${doneCount}/${totalCount}</span>
+      </div>` : ''}
+      <div class="card-footer">${m.tags.map(t => `<span class="chip">${escapeHtml(t)}</span>`).join('')}<span class="card-date">${m.date}</span></div>
+      <div class="card-actions">
+        <button class="btn-brainstorm" onclick="event.stopPropagation();currentMemoId='${m.id}';openBrainstorm()"><span class="material-icons-round" style="font-size:16px" aria-hidden="true">${tc.aiIcon}</span> ${tc.aiAction}</button>
+        <span style="margin-left:auto"><button class="btn-delete" onclick="event.stopPropagation();deleteMemo('${m.id}')" aria-label="Delete memo"><span class="material-icons-round" style="font-size:18px" aria-hidden="true">delete_outline</span></button></span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function deleteMemo(id) {
+  const memo = memos.find(m => m.id === id);
+  if (!memo) return;
+  showModal('Delete memo?', `"${memo.title || 'Untitled'}" will be permanently deleted.`, () => {
+    const card = document.querySelector(`.card[onclick*="${id}"]`);
+    if (card) { card.style.animation = 'slideOut 0.4s var(--ease) forwards'; setTimeout(() => { const idx = memos.findIndex(m => m.id === id); if (idx !== -1) memos.splice(idx, 1); renderMemoList(); }, 400); }
+  });
+}
+
+// EDITOR
+let editorItems = [];
+
+function openEditor(id) {
+  currentMemoId = id;
+  const memo = id ? memos.find(m => m.id === id) : null;
+  const tc = memo ? (typeConfig[memo.type] || typeConfig.note) : typeConfig.note;
+  document.getElementById('editor-title-bar').textContent = memo ? 'Edit Memo' : 'New Memo';
+  document.getElementById('editor-title').value = memo ? memo.title : '';
+  document.getElementById('editor-body').value = memo ? memo.body : '';
+  document.getElementById('editor-brainstorm-btn').style.display = memo ? 'flex' : 'none';
+  document.getElementById('save-dot').className = 'save-dot hidden';
+  editorTags = memo ? [...memo.tags] : [];
+  editorItems = memo && memo.items ? memo.items.map(x => ({...x})) : [];
+  renderEditorTags();
+  renderEditorChecklist();
+  updateTypeBadge(memo ? memo.type : null);
+  navigateTo('screen-editor');
+}
+
+function updateTypeBadge(type) {
+  const badge = document.getElementById('editor-type-badge');
+  if (!badge) return;
+  if (!type) { badge.style.display = 'none'; return; }
+  const tc = typeConfig[type] || typeConfig.note;
+  badge.style.display = 'inline-flex';
+  badge.innerHTML = `<span class="material-icons-round" style="font-size:14px" aria-hidden="true">${tc.icon}</span> ${tc.label}`;
+  badge.style.color = tc.color;
+  badge.style.background = tc.color === 'var(--primary)' ? 'var(--primary-surface)' : tc.color.replace(')', ',0.1)').replace('var(','rgba(').replace('--','');
+  // Simplified: just use surface-2
+  badge.style.background = 'var(--surface-3)';
+}
+
+function renderEditorChecklist() {
+  const container = document.getElementById('editor-checklist');
+  if (!container) return;
+  if (editorItems.length === 0) { container.innerHTML = ''; return; }
+  container.innerHTML = `<div style="margin:var(--sp-2) 0">` +
+    editorItems.map((item, idx) =>
+      `<div class="editor-checklist-item" onclick="toggleEditorItem(${idx})" style="cursor:pointer">
+        <input type="checkbox" ${item.done ? 'checked' : ''} style="accent-color:var(--primary);width:18px;height:18px;cursor:pointer" aria-label="Toggle ${escapeHtml(item.text)}">
+        <span class="flex-1 fs-sm" style="${item.done ? 'text-decoration:line-through;color:var(--on-surface-tertiary)' : 'color:var(--on-surface)'}">${escapeHtml(item.text)}</span>
+        <button class="btn-delete" style="width:32px;height:32px" onclick="event.stopPropagation();removeEditorItem(${idx})" aria-label="Remove item"><span class="material-icons-round" style="font-size:16px" aria-hidden="true">close</span></button>
+      </div>`
+    ).join('') +
+    `<div style="margin-top:var(--sp-2)">
+      <input class="input-field" id="new-checklist-item" placeholder="Add item..." style="padding:var(--sp-2) var(--sp-3);font-size:var(--text-sm)" onkeydown="if(event.key==='Enter'){event.preventDefault();addEditorItem(this.value);this.value=''}">
+    </div></div>`;
+}
+
+function toggleEditorItem(idx) {
+  if (editorItems[idx]) { editorItems[idx].done = !editorItems[idx].done; renderEditorChecklist(); triggerAutoSave(); }
+}
+
+function removeEditorItem(idx) {
+  editorItems.splice(idx, 1); renderEditorChecklist(); triggerAutoSave();
+}
+
+function addEditorItem(text) {
+  const t = text.trim();
+  if (!t) return;
+  editorItems.push({ text: t, done: false });
+  renderEditorChecklist(); triggerAutoSave();
+  // Auto-detect type when adding items
+  const title = document.getElementById('editor-title').value;
+  updateTypeBadge(detectMemoType(title, ''));
+}
+
+function renderEditorTags() {
+  const c = document.getElementById('editor-tags');
+  if (!c) return;
+  c.innerHTML = editorTags.map((t,i) =>
+    `<button class="tag-chip" style="animation-delay:${i*40}ms" onclick="removeEditorTag('${escapeHtml(t)}')" aria-label="Remove tag ${escapeHtml(t)}">${escapeHtml(t)} <span aria-hidden="true">&times;</span></button>`
+  ).join('') + `<input class="tag-input" placeholder="+ tag" aria-label="Add tag" onkeydown="if(event.key==='Enter'){addEditorTag(this.value);this.value=''}">`;
+}
+
+function addEditorTag(tag) { const t = tag.trim().toLowerCase(); if (t && !editorTags.includes(t)) { editorTags.push(t); renderEditorTags(); triggerAutoSave(); } }
+function removeEditorTag(tag) { editorTags = editorTags.filter(t => t !== tag); renderEditorTags(); triggerAutoSave(); }
+
+function triggerAutoSave() {
+  const dot = document.getElementById('save-dot');
+  dot.className = 'save-dot unsaved';
+  clearTimeout(autoSaveTimeout);
+  autoSaveTimeout = setTimeout(() => { dot.className = 'save-dot saved'; setTimeout(() => dot.className = 'save-dot hidden', 2500); }, 1500);
+}
+
+function saveMemo() {
+  const title = document.getElementById('editor-title').value;
+  const body = document.getElementById('editor-body').value;
+  if (!title && !body && editorItems.length === 0) { navigateTo('screen-list'); return; }
+  const type = detectMemoType(title, body);
+  if (currentMemoId) {
+    const m = memos.find(m => m.id === currentMemoId);
+    if (m) { m.title = title; m.body = body; m.tags = [...editorTags]; m.items = [...editorItems]; m.type = type; m.sync = 'pending'; }
+  } else {
+    memos.unshift({ id: Date.now().toString(), title, body, tags: [...editorTags], items: [...editorItems], mode: 'freeform', type, date: 'Just now', sync: 'pending' });
+  }
+  showToast('Memo saved'); navigateTo('screen-list');
+}
+
+function setEditorMode(btn) {
+  btn.parentElement.querySelectorAll('button').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+  btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+}
+
+function startMic() { document.getElementById('mic-btn').classList.add('recording'); }
+function stopMic() {
+  document.getElementById('mic-btn').classList.remove('recording');
+  const body = document.getElementById('editor-body');
+  body.value += (body.value ? '\n' : '') + 'Simulated voice transcription — on a real device your speech appears here in real-time.';
+  triggerAutoSave();
+}
+
+// BRAINSTORM
+function openBrainstorm() {
+  const memo = memos.find(m => m.id === currentMemoId);
+  if (!memo) return;
+  const tc = typeConfig[memo.type] || typeConfig.note;
+  const hasItems = memo.items && memo.items.length > 0;
+  const bannerBody = hasItems
+    ? memo.items.slice(0,4).map(x => `<span style="font-size:var(--text-xs);color:var(--on-surface-secondary)">${x.done ? '&#10003;' : '&#9675;'} ${escapeHtml(x.text)}</span>`).join('<br>') + (memo.items.length > 4 ? `<br><span class="fs-xs color-tertiary">+${memo.items.length-4} more</span>` : '')
+    : escapeHtml(memo.body);
+  document.getElementById('brainstorm-banner').innerHTML = `<div class="flex-row gap-2"><span class="material-icons-round" style="font-size:16px;color:${tc.color}" aria-hidden="true">${tc.icon}</span><h2 class="fs-sm fw-semibold">${escapeHtml(memo.title)}</h2></div><div class="mt-1" style="line-height:var(--leading-normal)">${bannerBody}</div>`;
+
+  // Contextual quick actions based on type
+  const quickActions = {
+    idea: { prompt: 'Help me brainstorm on this idea!', label: 'Brainstorm this idea', icon: 'auto_awesome', subtitle: 'Claude will expand on your idea with new angles' },
+    checklist: { prompt: 'Look at my list and tell me what I might be forgetting. Also suggest any better alternatives.', label: 'What am I forgetting?', icon: 'add_circle_outline', subtitle: 'Claude will review your list for gaps' },
+    task: { prompt: 'Help me break this down into concrete, actionable steps with priorities.', label: 'Break into steps', icon: 'account_tree', subtitle: 'Claude will create an action plan' },
+    note: { prompt: 'Help me develop this further.', label: 'Help me with this', icon: 'auto_awesome', subtitle: 'Claude will help expand your note' },
+  };
+  const qa = quickActions[memo.type] || quickActions.note;
+
+  // Update app bar title
+  document.querySelector('#screen-brainstorm .app-bar-title').innerHTML =
+    `<span class="flex-row gap-2">AI Assist <span class="badge badge-usage" id="usage-badge">3 left</span></span>`;
+
+  // Update chat placeholder
+  const chatInput = document.getElementById('chat-input');
+  chatInput.placeholder = memoType === 'idea' ? 'Ask Claude to brainstorm...'
+    : memoType === 'checklist' ? 'Ask about your list...'
+    : memoType === 'task' ? 'Ask Claude to help plan...'
+    : 'Ask Claude anything...';
+
+  document.getElementById('chat-area').innerHTML = `
+    <div class="chat-empty">
+      <span class="material-icons-round color-tertiary" style="font-size:52px;opacity:0.4" aria-hidden="true">${tc.icon}</span>
+      <p class="fs-lg fw-semibold mt-4">Ask Claude for help</p>
+      <p class="fs-sm color-tertiary mt-1">${qa.subtitle}</p>
+      <button class="btn-tonal mt-5" onclick="sendBrainstorm('${qa.prompt}')">
+        <span class="material-icons-round" style="font-size:16px" aria-hidden="true">${qa.icon}</span> ${qa.label}
+      </button>
+    </div>`;
+  brainstormMode = 'freeform';
+  document.getElementById('brainstorm-mode-toggle').querySelectorAll('button').forEach((b,i) => { b.classList.toggle('active', i===0); b.setAttribute('aria-selected', i===0?'true':'false'); });
+  navigateTo('screen-brainstorm');
+}
+
+function setBrainstormMode(btn) {
+  brainstormMode = btn.textContent.trim().toLowerCase() === 'chat' ? 'freeform' : 'structured';
+  btn.parentElement.querySelectorAll('button').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+  btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+}
+
+// AI responses vary by memo type
+const aiResponses = {
+  checklist: `Looking at your list, here are a few things you might be missing:\n\n**Pantry staples to check:**\n- Salt & pepper (always good to have backup)\n- Garlic — goes great with the chicken thighs\n- Lemon — for dressing the spinach\n\n**Based on your items, you could make:**\n- Avocado toast on sourdough with eggs\n- Greek yogurt bowl with granola\n- Pan-seared chicken with sauteed spinach\n\n**Pro tip:** Your chicken + spinach + olive oil + garlic + lemon = an amazing one-pan dinner. Maybe add some cherry tomatoes?`,
+  task: `Here's a prioritized breakdown:\n\n**Do first (time-sensitive):**\n1. Confirm hotel booking — check cancellation policy deadlines\n2. Set up mail forwarding — USPS takes 7-10 days to start\n\n**Do this week:**\n3. Cancel gym membership — check if there's a 30-day notice requirement\n4. Download offline maps — Google Maps lets you save areas for offline use\n\n**Already done:** Water plants schedule ✓, Confirm hotel ✓\n\n**You might also want to:**\n- Set an out-of-office auto-reply\n- Charge portable battery pack\n- Share your itinerary with someone`,
+  note: `Here are some thoughts on this:\n\n**Key points to develop:**\n- What's the core message or purpose?\n- Who is this for?\n\n**Suggestions:**\n- Consider adding more structure\n- Break it into sections if it grows\n\nWant me to help organize this differently?`,
+};
+
+const freeformResponse = `This is a really interesting idea! Let me expand on a few angles:\n\n**Building on your concept:**\nThe core insight here is strong. What makes this compelling is that it solves a real problem people face daily. I'd suggest thinking about the *minimum viable version*.\n\n**Creative directions to explore:**\n- What if you added a social/community element?\n- Consider the "10x version" — what would it enable?\n- Think about who would be the *first* 100 users\n\n**Potential challenges:**\nThe main risk is scope creep. Pick the ONE feature that matters most.\n\n**Questions:**\n1. What's the single metric to know if this works?\n2. Is there an existing tool that does 80% of this?\n3. What would make you use this every day?`;
+
+function getStructuredHTML() {
+  return `
+  <div class="section-header"><span class="material-icons-round" aria-hidden="true">lightbulb</span><span>Ideas</span></div>
+  <div class="idea-card" style="animation-delay:0ms"><div class="idea-card-title"><span>Start with a focused MVP</span><span class="chip">Strategy</span></div><div class="idea-card-desc">Build the core feature first. Get 10 users to test and iterate before adding complexity.</div></div>
+  <div class="idea-card" style="animation-delay:60ms"><div class="idea-card-title"><span>Community-driven approach</span><span class="chip">Growth</span></div><div class="idea-card-desc">Add a lightweight sharing mechanism. Creates a network effect and organic growth.</div></div>
+  <div class="idea-card" style="animation-delay:120ms"><div class="idea-card-title"><span>AI-powered personalization</span><span class="chip">Product</span></div><div class="idea-card-desc">Learn user preferences over time. Surface increasingly relevant suggestions — this becomes a moat.</div></div>
+  <div class="idea-card" style="animation-delay:180ms"><div class="idea-card-title"><span>Offline-first architecture</span><span class="chip">Technical</span></div><div class="idea-card-desc">Design for unreliable connectivity. Commute users need the app to work without internet.</div></div>
+
+  <div class="section-header"><span class="material-icons-round" aria-hidden="true">balance</span><span>Pros & Cons</span></div>
+  <div class="procon-card">
+    <h3 class="fs-sm fw-semibold">Building as a mobile app</h3>
+    <div class="procon-grid">
+      <div class="procon-col"><h4 style="color:var(--pros-text)"><span class="material-icons-round" style="font-size:14px" aria-hidden="true">thumb_up</span> Pros</h4>
+        <li>Always with the user</li><li>Voice input natural</li><li>Push notifications</li><li>Camera integrations</li>
+      </div>
+      <div class="procon-col"><h4 style="color:var(--cons-text)"><span class="material-icons-round" style="font-size:14px" aria-hidden="true">thumb_down</span> Cons</h4>
+        <li>App store review delays</li><li>Multiple screen sizes</li><li>Battery constraints</li>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-header"><span class="material-icons-round" aria-hidden="true">checklist</span><span>Action Items</span></div>
+  <div class="action-card">
+    <div class="action-item" onclick="toggleCheck(this)"><input type="checkbox" aria-label="Mark complete"><label>Define target user persona in one sentence</label><span class="priority-badge priority-high">HIGH</span></div>
+    <div class="action-item" onclick="toggleCheck(this)"><input type="checkbox" aria-label="Mark complete"><label>List 3 competing products and their biggest gap</label><span class="priority-badge priority-high">HIGH</span></div>
+    <div class="action-item" onclick="toggleCheck(this)"><input type="checkbox" aria-label="Mark complete"><label>Sketch 5 key screens on paper before coding</label><span class="priority-badge priority-medium">MED</span></div>
+    <div class="action-item" onclick="toggleCheck(this)"><input type="checkbox" aria-label="Mark complete"><label>Set up analytics for the one metric that matters</label><span class="priority-badge priority-medium">MED</span></div>
+    <div class="action-item" onclick="toggleCheck(this)"><input type="checkbox" aria-label="Mark complete"><label>Find 5 beta testers and get commitment</label><span class="priority-badge priority-low">LOW</span></div>
+  </div>
+
+  <div class="section-header"><span class="material-icons-round" aria-hidden="true">help_outline</span><span>Questions to Explore</span></div>
+  <div class="question-card">
+    <div class="question-item"><span class="material-icons-round" aria-hidden="true">arrow_right</span><span>What would make someone open this every day vs. once a week?</span></div>
+    <div class="question-item"><span class="material-icons-round" aria-hidden="true">arrow_right</span><span>If you could only keep ONE feature, which and why?</span></div>
+    <div class="question-item"><span class="material-icons-round" aria-hidden="true">arrow_right</span><span>Who is your "anti-user" — the person this is NOT for?</span></div>
+  </div>`;
+}
+
+function toggleCheck(item) {
+  const cb = item.querySelector('input'); cb.checked = !cb.checked;
+  item.querySelector('label').classList.toggle('checked', cb.checked);
+}
+
+async function sendBrainstorm(text) {
+  if (isSending) return;
+  const input = document.getElementById('chat-input');
+  const msg = text || input.value.trim();
+  if (!msg) return;
+  input.value = ''; isSending = true;
+
+  const area = document.getElementById('chat-area');
+  if (area.querySelector('.chat-empty')) area.innerHTML = '';
+
+  area.innerHTML += `<div class="bubble bubble-user">${escapeHtml(msg)}</div>`;
+  area.scrollTop = area.scrollHeight;
+
+  area.innerHTML += `<div class="bubble bubble-ai" id="typing-indicator" style="padding:var(--sp-3) var(--sp-4)">
+    <div class="bubble-label"><span class="material-icons-round" style="font-size:14px" aria-hidden="true">psychology</span> Claude</div>
+    <div class="typing-dots" aria-label="Claude is thinking"><span></span><span></span><span></span></div>
+  </div>`;
+  area.scrollTop = area.scrollHeight;
+
+  // Pick response based on memo type
+  const currentMemo = memos.find(m => m.id === currentMemoId);
+  const memoType = currentMemo?.type || 'idea';
+
+  if (brainstormMode === 'structured' && memoType === 'idea') {
+    await sleep(1400);
+    document.getElementById('typing-indicator').remove();
+    area.innerHTML += `<div style="animation:fadeIn var(--duration-normal) var(--ease)">${getStructuredHTML()}</div>`;
+  } else {
+    await sleep(800);
+    document.getElementById('typing-indicator').remove();
+    area.innerHTML += `<div class="bubble bubble-ai" id="ai-response">
+      <div class="bubble-label"><span class="material-icons-round" style="font-size:14px" aria-hidden="true">psychology</span> Claude</div>
+      <span id="stream-text"></span></div>`;
+    const streamEl = document.getElementById('stream-text');
+    const responseText = aiResponses[memoType] || freeformResponse;
+    const words = responseText.split(' ');
+    for (let i = 0; i < words.length; i++) {
+      await sleep(25);
+      streamEl.innerHTML += (i === 0 ? '' : ' ') + formatMd(words[i]);
+      area.scrollTop = area.scrollHeight;
+    }
+  }
+
+  const badge = document.getElementById('usage-badge');
+  const current = parseInt(badge.textContent);
+  if (current > 0) { badge.textContent = `${current-1} left`; badge.style.animation = 'numberPop 0.3s var(--ease-spring)'; setTimeout(() => badge.style.animation='', 300); }
+  if (current <= 2) badge.className = 'badge badge-warning';
+
+  area.scrollTop = area.scrollHeight; isSending = false;
+}
+
+// THEME
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark');
+}
+function applyTheme() {
+  const val = document.querySelector('input[name="theme"]:checked')?.value;
+  if (val === 'dark') { document.documentElement.setAttribute('data-theme','dark'); }
+  else if (val === 'light') { document.documentElement.removeAttribute('data-theme'); }
+  else {
+    // System preference
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : '');
+  }
+}
+
+// PROFILE INITIALS
+function updateProfileInitials() {
+  const name = document.getElementById('profile-name')?.textContent || '';
+  const parts = name.split(' ').filter(Boolean);
+  const initials = parts.length >= 2 ? parts[0][0] + parts[1][0] : parts[0]?.[0] || '?';
+  const el = document.getElementById('profile-initials');
+  if (el) el.textContent = initials.toUpperCase();
+}
+
+// HELPERS
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+function escapeHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function formatMd(word) { return word.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>'); }
+
+// INIT
+renderMemoList();
+updateProfileInitials();
+</script>
+</body>
+</html>

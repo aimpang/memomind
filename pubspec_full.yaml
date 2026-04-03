@@ -1,0 +1,58 @@
+name: memomind
+description: Voice & text memo app with Claude AI brainstorming
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+  flutter: '>=3.16.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+
+  # State Management
+  flutter_riverpod: ^2.4.9
+  riverpod_annotation: ^2.3.3
+
+  # Routing
+  go_router: ^13.0.0
+
+  # Firebase
+  firebase_core: ^2.24.2
+  firebase_auth: ^4.16.0
+  cloud_firestore: ^4.14.0
+  cloud_functions: ^4.6.0
+  google_sign_in: ^6.2.1
+
+  # Local Database
+  isar: ^3.1.0+1
+  isar_flutter_libs: ^3.1.0+1
+  path_provider: ^2.1.2
+
+  # Voice / Audio
+  speech_to_text: ^6.6.0
+  record: ^5.0.4
+  audioplayers: ^5.2.1
+
+  # Utilities
+  uuid: ^4.2.2
+  intl: ^0.19.0
+  connectivity_plus: ^5.0.2
+  flutter_markdown: ^0.6.18+3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+  riverpod_generator: ^2.3.9
+  build_runner: ^2.4.8
+  isar_generator: ^3.1.0+1
+  mockito: ^5.4.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/animations/
